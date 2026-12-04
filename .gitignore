@@ -1,0 +1,19 @@
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+
+# Bytecode de Python
+__pycache__/
+*.pyc
+
+# IDEs
+.idea/
+.vscode/
+
+# Datos crudos y procesados (los datasets no se suben a Git)
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/*.json
+data/processed/*.db
+data/processed/*.sqlite
