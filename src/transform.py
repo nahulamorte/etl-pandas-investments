@@ -54,7 +54,7 @@ def clean_trades(df: pd.DataFrame) -> pd.DataFrame:
 
     df_clean = df_clean.drop_duplicates(subset=["trade_id"], keep="first")
 
-    df_clean['trade_date'] = pd.to_datetime(df_clean['trade_date'], format='mixed', errors='coerce')
+    df_clean['trade_date'] = pd.to_datetime(df_clean['trade_date'], format='mixed', dayfirst=True, errors='coerce')
 
     df_clean['ticker'] = df_clean['ticker'].str.strip().str.upper()
 

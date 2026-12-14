@@ -65,3 +65,15 @@ def get_monthly_volume_by_asset_type(enriched_trades: pd.DataFrame) -> pd.DataFr
     return pivot
 
 
+def generate_portfolio_report(transformed_tables: dict[str, pd.DataFrame]) -> dict:
+    return {
+        "global_kpis": get_global_kpis(
+            enriched_trades=transformed_tables["enriched_trades"],
+            orphan_trades=transformed_tables["orphan_trades"],
+            inactive_investors=transformed_tables["inactive_investors"],
+            investors=transformed_tables["investors"]
+        ),
+        "portfolio_valuation": get_portfolio_valuation(transformed_tables["enriched_trades"]),
+        "volume_pivot_by_sector_risk": get_volume_pivot_by_sector_risk(transformed_tables["enriched_trades"]),
+        "monthly_volume_by_asset_type": get_monthly_volume_by_asset_type(transformed_tables["enriched_trades"])
+    }
