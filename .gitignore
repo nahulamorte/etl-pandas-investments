@@ -17,3 +17,6 @@ data/processed/*.parquet
 data/processed/*.json
 data/processed/*.db
 data/processed/*.sqlite
+
+# Backlog local de aprendizaje
+backlog/
