@@ -28,10 +28,12 @@ def extract_all(raw_dir: Path = DEFAULT_RAW_DIR) -> dict[str, pd.DataFrame]:
         "market_prices": df_market_prices,
     }
 
-
 if __name__ == "__main__":
     tables = extract_all()
     for name, df in tables.items():
         print(f"Tabla '{name}': {df.shape} | Nulos totales: {df.isna().sum().sum()}")
+
+
+
 
 

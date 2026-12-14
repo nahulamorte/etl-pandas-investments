@@ -17,12 +17,6 @@ def clean_assets(df: pd.DataFrame) -> pd.DataFrame:
 
     return df_clean
 
-
-
-
-
-
-
 def clean_investors(df: pd.DataFrame) -> pd.DataFrame:
     df_clean = df.copy()
 
